@@ -4,7 +4,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from statistics import mean
 
-from agents import QLearningAgent, RandomAgent, SARSAAgent, TabularAgent
+from agents import QLearningAgent, SARSAAgent, TabularAgent
 from environment import CliffWalkingEnvironment as Grid
 
 POLICIES = {"Q-learning": QLearningAgent, "SARSA": SARSAAgent}
@@ -41,6 +41,7 @@ class Session:
     def begin(self):
         self.path = [self.env.reset()]
         self.score = 0
+        self.last_reward = None
         self.outcome = ""
         self.action = self.choose(self.env.state)
 
@@ -54,6 +55,7 @@ class Session:
         if self.learn:
             self.agent.update(state, action, reward, nxt, done, self.action)
         self.path.append(nxt)
+        self.last_reward = reward
         self.score += reward
         steps = len(self.path) - 1
         if done or steps >= self.limit:
