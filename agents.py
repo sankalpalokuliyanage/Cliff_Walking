@@ -52,3 +52,12 @@ class QLearningAgent(TabularAgent):
 
     def bootstrap(self, next_state, next_action):
         return max(self.q[next_state])
+
+
+class SARSAAgent(TabularAgent):
+    """On-policy: evaluate the action actually chosen for the next step."""
+
+    def bootstrap(self, next_state, next_action):
+        if next_action not in range(Grid.num_actions):
+            raise ValueError("SARSA requires the next action on a nonterminal step.")
+        return self.q[next_state][next_action]

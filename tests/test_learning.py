@@ -1,6 +1,6 @@
 import unittest
 
-from agents import QLearningAgent
+from agents import QLearningAgent, SARSAAgent
 
 
 class LearningTests(unittest.TestCase):
@@ -23,3 +23,13 @@ class LearningTests(unittest.TestCase):
             a.select_action(0, 2)
         with self.assertRaises(ValueError):
             QLearningAgent(alpha=0)
+
+    def test_sarsa_uses_the_risky_action(self):
+        a = SARSAAgent(alpha=0.5, gamma=0.9)
+        a.q[25] = [-4, -100, -9, -2]
+        a.update(24, 3, -1, 25, False, 1)
+        self.assertAlmostEqual(a.q[24][3], -45.5)
+        a.update(35, 1, -1, 47, True)
+        self.assertEqual(a.q[35][1], -0.5)
+        with self.assertRaises(ValueError):
+            a.update(24, 3, -1, 25, False)
