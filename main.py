@@ -6,6 +6,7 @@ from dataclasses import astuple
 from pathlib import Path
 
 from agents import RandomAgent
+from visualization import report
 from training import POLICIES, Session, evaluate, metrics
 
 
@@ -41,6 +42,7 @@ def compare(args):
         for name, phases in sessions.items():
             for state, row in enumerate(phases["training"].agent.q):
                 writer.writerow([name, state, *row])
+    report(args.out / "report.svg", sessions)
     return sessions
 
 
